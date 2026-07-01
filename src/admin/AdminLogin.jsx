@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { HiOutlineMail, HiOutlineLockClosed, HiOutlineEye, HiOutlineEyeOff, HiOutlineGift } from 'react-icons/hi';
 import api from '../api';
@@ -48,6 +48,8 @@ const AdminLogin = () => {
       setIsSubmitting(false);
     }
   };
+
+  const customerLoginUrl = import.meta.env.VITE_CUSTOMER_URL || 'http://localhost:5173';
 
   return (
     <div className="min-h-[90vh] flex items-center justify-center px-6 py-16 bg-slate-50 relative overflow-hidden">
@@ -126,9 +128,9 @@ const AdminLogin = () => {
 
           <div className="mt-6 text-center text-sm text-slate-500">
             <p className="mb-3">Need a customer login instead?</p>
-            <Link to="/login" className="font-semibold text-orange-600 hover:text-orange-700">
-              Go to customer login
-            </Link>
+            <a href={customerLoginUrl} className="font-semibold text-orange-600 hover:text-orange-700" target="_blank" rel="noreferrer">
+              Open customer app
+            </a>
           </div>
         </div>
       </motion.div>

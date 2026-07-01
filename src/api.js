@@ -54,8 +54,9 @@ export const logout = () => {
     // Clear the default Authorization header
     delete api.defaults.headers.common['Authorization'];
     
-    // Force a page reload to the login screen to clear internal state
-    window.location.href = '/login';
+    // Redirect to the admin login screen to clear internal state
+    const adminLoginUrl = import.meta.env.VITE_ADMIN_LOGIN_URL || '/admin/login';
+    window.location.href = adminLoginUrl;
 };
 
 export const orderService = {
